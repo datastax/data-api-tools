@@ -27,7 +27,7 @@ public class PlaceholderResolver {
         "NEW_COLLECTION_NAME", "whatever_new_name"
     );
 
-    private static final Pattern PLACEHOLDER = Pattern.compile("\\*\\*(\\w+)\\*\\*");
+    private static final Pattern PLACEHOLDER = Pattern.compile("pass:q\\[\\*\\*(\\w+)\\*\\*\\]|\\*\\*(\\w+)\\*\\*");
 
     private static final Map<String, String> VECTORS = Map.of(
         "0.08, -0.62, 0.39", randomVectorArray("vec1", false),
@@ -47,7 +47,7 @@ public class PlaceholderResolver {
         val out = new StringBuilder(src.length());
 
         while (m.find()) {
-            val key = m.group(1);
+            val key = m.group(1) != null ? m.group(1) : m.group(2);
 
             if (DYNAMIC_PLACEHOLDERS.containsKey(key)) {
                 val value = DYNAMIC_PLACEHOLDERS.get(key).apply(ctx, placeholders, Optional.of(lang)).orElseThrow(() -> new RunException("Missing value for placeholder: **" + key + "**"));
